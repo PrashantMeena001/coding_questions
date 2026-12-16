@@ -1,0 +1,6 @@
+- Initialize grid dimensions n and m along with two n x m memoization tables, upright and inverted, both filled with -1 to store the maximum pyramid heights starting at each cell.
+- Iterate over every cell (i, j) in grid, and whenever grid[i][j] == 1, invoke down(i, j, upright, grid) and up(i, j, inverted, grid) to compute the upright and inverted pyramid heights anchored at (i, j).
+- In down(i, j, dp, grid), return 0 for out-of-bounds indices or barren cells (grid[i][j] == 0), return dp[i][j] if already computed (!= -1), and otherwise memoize 1 + min(down(i+1, j), down(i+1, j+1), down(i+1, j-1)).
+- In up(i, j, dp, grid), apply the same base and memoization checks and store 1 + min(up(i-1, j), up(i-1, j+1), up(i-1, j-1)) to capture the tallest inverted pyramid ending at (i, j).
+- Initialize sum = 0 and scan both upright and inverted tables; for each cell where the stored height h is not -1, add (h - 1) to sum to count all valid pyramids of height at least 2 with that apex, then return sum.
+- Time complexity is O(n * m) because memoization ensures each cell is computed once per direction, and space complexity is O(n * m) for the two DP tables and recursion stack.
