@@ -1,0 +1,7 @@
+- Initialize tracking variables (n = nums.size(), count = 0, maxi = 0, start = 0, end = -1) along with two copies of the input array, nums1 and nums2, to simulate single-element modifications independently in forward and backward passes.
+- Run a forward pass (i from 0 to n - 1) over nums1 to find the longest non-decreasing subarray by replacing a dropping element with its predecessor; whenever nums1[i] >= nums1[i - 1] (or i == 0), update maxi = max(maxi, i - start + 1).
+- On the first forward violation (nums1[i] < nums1[i - 1] with count == 1), set nums1[i] = nums1[i - 1], update maxi = max(maxi, i - start + 1), and store end = i so the window can later restart from this index.
+- On a second forward violation, update maxi = max(maxi, i - start), rewind i to end, restore nums1[i] = nums[i], and reset start = i and count = 0 so the original value at end begins a new subarray.
+- Reset start = n - 1 and count = 0, then run a symmetric backward pass (i from n - 1 down to 0) over nums2 to cover cases where decreasing an earlier element is optimal, checking violations where nums2[i] > nums2[i + 1] and updating maxi = max(maxi, start - i + 1) when valid.
+- During the backward pass, the first violation sets nums2[i] = nums2[i + 1] and saves end = i, while a second violation updates maxi = max(maxi, start - i), rewinds i to end, restores nums2[i] = nums[i], and resets start = i and count = 0.
+- Return maxi after both passes complete, achieving O(n) time complexity (each index is revisited at most once per pass) and O(n) auxiliary space for nums1 and nums2.
