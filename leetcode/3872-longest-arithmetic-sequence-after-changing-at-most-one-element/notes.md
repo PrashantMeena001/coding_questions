@@ -1,0 +1,7 @@
+- Initialize array copies nums1 and nums2 from nums, and set up state variables for tracking the current window: start = 0, end = -1, maxi = 0, count = 0 (mismatch counter), and diff = -1e9.
+- Execute a forward pass over nums1 from left to right, setting diff to the first adjacent difference (nums1[i] - nums1[i-1]) when uninitialized.
+- During the forward pass, if an adjacent difference does not match diff: on the first mismatch (count == 1), temporarily modify nums1[i] = nums1[i-1] + diff, record end = i, and update maxi; on the second mismatch, record maxi = max(maxi, i - start), backtrack the iterator i to end, reset start to i - 1, restore nums1[i] to original nums[i], reset count = 0, and recompute diff.
+- Update maxi with the valid arithmetic window length (i - start + 1) whenever the current difference matches diff.
+- Reset the tracking variables (start = n - 1, count = 0, diff = -1e9, end = -1) to prepare for a backward pass on nums2.
+- Execute a symmetric backward pass over nums2 from right to left, checking differences nums2[i] - nums2[i+1], allowing one element modification, backtracking upon a second mismatch, and updating maxi with the maximum window length found.
+- Return the global maximum length maxi, operating with an amortized time complexity of O(n) and O(n) auxiliary space for the array copies.
